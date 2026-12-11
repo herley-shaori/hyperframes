@@ -21,6 +21,9 @@ on:
 
 jobs:
   sunset:
+    # Upstream governance check: on a fork it can only report canaries the fork's
+    # owner does not run, so skip the schedule outside heygen-com/hyperframes.
+    if: github.event_name != 'schedule' || github.repository == 'heygen-com/hyperframes'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
