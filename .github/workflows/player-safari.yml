@@ -23,6 +23,9 @@ concurrency:
 jobs:
   changes:
     name: Detect changes
+    # The nightly bench is upstream's: on a fork it burns a macOS runner each night
+    # and fails on its known Safari WebDriver timeout. PRs and manual runs still work.
+    if: github.event_name != 'schedule' || github.repository == 'heygen-com/hyperframes'
     runs-on: ubuntu-latest
     timeout-minutes: 4
     outputs:
@@ -39,7 +42,7 @@ jobs:
     name: "Heavy films: Safari vs Chrome"
     needs: changes
     # A release PR changes versions and notes only; a failed change detection must not skip the films.
-    if: ${{ !cancelled() && needs.changes.outputs.release_only != 'true' }}
+    if: ${{ !cancelled() && needs.changes.outputs.release_only != 'true' && (github.event_name != 'schedule' || github.repository == 'heygen-com/hyperframes') }}
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
